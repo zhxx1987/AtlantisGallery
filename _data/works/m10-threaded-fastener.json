@@ -3,23 +3,23 @@
   "title": "M10 x 1.5 RH Threaded Fastener",
   "creator": "zhxx1987",
   "description": "Editable M10 x 1.5 RH steel bolt and nut displayed in the validated coaxial engaged pose. Native Isaac Sim / PhysX SDF contact, measured pitch and friction validation. Download controls for real torque-driven screw motion.",
-  "model": "https://zhxx1987.github.io/atlantis-m10-threaded-fastener/gallery-62a7f9f30befe7ed457503f6558641ddb7b5b29a458a23551756cbbc92cdbd5b/preview/fastener.glb",
+  "model": "https://zhxx1987.github.io/atlantis-m10-threaded-fastener/gallery-d17b017bb1f17aee24d1d7b0b22abe274aace390efd8af65badbc86740a7df00/preview/fastener.glb",
   "thumbnail": "./models/m10-threaded-fastener/preview.webp",
   "downloads": [
     {
       "kind": "model",
       "label": "Download Model",
-      "url": "https://github.com/zhxx1987/atlantis-m10-threaded-fastener/releases/download/gallery-62a7f9f30befe7ed457503f6558641ddb7b5b29a458a23551756cbbc92cdbd5b/model.zip"
+      "url": "https://github.com/zhxx1987/atlantis-m10-threaded-fastener/releases/download/gallery-d17b017bb1f17aee24d1d7b0b22abe274aace390efd8af65badbc86740a7df00/model.zip"
     },
     {
       "kind": "controls",
       "label": "Download Controls",
-      "url": "https://github.com/zhxx1987/atlantis-m10-threaded-fastener/releases/download/gallery-62a7f9f30befe7ed457503f6558641ddb7b5b29a458a23551756cbbc92cdbd5b/controls.zip"
+      "url": "https://github.com/zhxx1987/atlantis-m10-threaded-fastener/releases/download/gallery-d17b017bb1f17aee24d1d7b0b22abe274aace390efd8af65badbc86740a7df00/controls.zip"
     },
     {
       "kind": "modeling-source",
       "label": "Download Modeling Source",
-      "url": "https://github.com/zhxx1987/atlantis-m10-threaded-fastener/releases/download/gallery-62a7f9f30befe7ed457503f6558641ddb7b5b29a458a23551756cbbc92cdbd5b/modeling-code.zip"
+      "url": "https://github.com/zhxx1987/atlantis-m10-threaded-fastener/releases/download/gallery-d17b017bb1f17aee24d1d7b0b22abe274aace390efd8af65badbc86740a7df00/modeling-code.zip"
     }
   ],
   "packageLayout": "model-controls-source/1",
