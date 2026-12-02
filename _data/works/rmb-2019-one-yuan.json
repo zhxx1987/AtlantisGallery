@@ -1,0 +1,32 @@
+{
+  "id": "rmb-2019-one-yuan",
+  "title": "RMB 2019 One Yuan - Wood Contact Simulation",
+  "creator": "zhxx1987",
+  "description": "A 22.25 mm, 4.75 g reference reconstruction with editable reliefs, separate collision geometry and SI mass/inertia. MuJoCo 4.0.1 passed drop, rest, incline and slide tests. Wood friction is an uncalibrated steel/chestnut literature preset (PhysX 0.35/0.32; MuJoCo single sliding coefficient 0.32). Isaac USD is authored and structurally checked; native PhysX remains untested. Browser preview is static inspection.",
+  "isaacRuntimes": [
+    "real-physics"
+  ],
+  "model": "https://zhxx1987.github.io/atlantis-rmb-2019-one-yuan/gallery-c1c1d7cf370be78864abd613e8a3fc55085f08904aac2e739c1cea40d43f2e71/preview/coin.glb",
+  "thumbnail": "./models/rmb-2019-one-yuan/preview.png",
+  "downloads": [
+    {
+      "kind": "model",
+      "label": "Download Model",
+      "url": "https://github.com/zhxx1987/atlantis-rmb-2019-one-yuan/releases/download/gallery-c1c1d7cf370be78864abd613e8a3fc55085f08904aac2e739c1cea40d43f2e71/model.zip"
+    },
+    {
+      "kind": "controls",
+      "label": "Download Controls",
+      "url": "https://github.com/zhxx1987/atlantis-rmb-2019-one-yuan/releases/download/gallery-c1c1d7cf370be78864abd613e8a3fc55085f08904aac2e739c1cea40d43f2e71/controls.zip"
+    },
+    {
+      "kind": "modeling-source",
+      "label": "Download Modeling Source",
+      "url": "https://github.com/zhxx1987/atlantis-rmb-2019-one-yuan/releases/download/gallery-c1c1d7cf370be78864abd613e8a3fc55085f08904aac2e739c1cea40d43f2e71/modeling-code.zip"
+    }
+  ],
+  "packageLayout": "model-controls-source/1",
+  "operableVehicle": false,
+  "assetRepository": "https://github.com/zhxx1987/atlantis-rmb-2019-one-yuan",
+  "publishedAt": "2026-12-02T12:31:54.439324+00:00"
+}
