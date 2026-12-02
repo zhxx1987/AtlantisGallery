@@ -1,0 +1,29 @@
+{
+  "id": "m10-threaded-fastener",
+  "title": "M10 x 1.5 RH Threaded Fastener",
+  "creator": "zhxx1987",
+  "description": "Editable M10 x 1.5 RH steel bolt and nut displayed in the validated coaxial engaged pose. Native Isaac Sim / PhysX SDF contact, measured pitch and friction validation. Download controls for real torque-driven screw motion.",
+  "model": "https://zhxx1987.github.io/atlantis-m10-threaded-fastener/gallery-62a7f9f30befe7ed457503f6558641ddb7b5b29a458a23551756cbbc92cdbd5b/preview/fastener.glb",
+  "thumbnail": "./models/m10-threaded-fastener/preview.webp",
+  "downloads": [
+    {
+      "kind": "model",
+      "label": "Download Model",
+      "url": "https://github.com/zhxx1987/atlantis-m10-threaded-fastener/releases/download/gallery-62a7f9f30befe7ed457503f6558641ddb7b5b29a458a23551756cbbc92cdbd5b/model.zip"
+    },
+    {
+      "kind": "controls",
+      "label": "Download Controls",
+      "url": "https://github.com/zhxx1987/atlantis-m10-threaded-fastener/releases/download/gallery-62a7f9f30befe7ed457503f6558641ddb7b5b29a458a23551756cbbc92cdbd5b/controls.zip"
+    },
+    {
+      "kind": "modeling-source",
+      "label": "Download Modeling Source",
+      "url": "https://github.com/zhxx1987/atlantis-m10-threaded-fastener/releases/download/gallery-62a7f9f30befe7ed457503f6558641ddb7b5b29a458a23551756cbbc92cdbd5b/modeling-code.zip"
+    }
+  ],
+  "packageLayout": "model-controls-source/1",
+  "operableVehicle": false,
+  "assetRepository": "https://github.com/zhxx1987/atlantis-m10-threaded-fastener",
+  "publishedAt": "2026-12-02T07:07:30.347386+00:00"
+}
