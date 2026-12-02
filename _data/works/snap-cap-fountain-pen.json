@@ -1,0 +1,30 @@
+{
+  "id": "snap-cap-fountain-pen",
+  "title": "Snap-Cap Fountain Pen",
+  "creator": "zhxx1987",
+  "description": "Editable metric black-and-gold fountain pen with a nib-conforming finned feed. MuJoCo 4.0.1 native force controller: snap-cap retention, free separation and recapture, three-turn 0.75 mm/rev screw coupling, static/dynamic friction and barrel reassembly. Includes 18-DOF rigid-body model, mass/inertia, 86 convex proxies, source and native test traces at 100/50 microsecond steps. Engineering design parameters, not physical calibration. Gallery buttons are a kinematic assembly preview. USD transfer asset included; no qualified Isaac Sim force-controller adapter.",
+  "model": "https://zhxx1987.github.io/atlantis-snap-cap-fountain-pen/gallery-d886569df1dc6d05acc2df4f5e219818cbbea1e174768e28f2fc9492031a824b/preview/pen.glb",
+  "thumbnail": "./models/snap-cap-fountain-pen/preview.webp",
+  "downloads": [
+    {
+      "kind": "model",
+      "label": "Download Model",
+      "url": "https://github.com/zhxx1987/atlantis-snap-cap-fountain-pen/releases/download/gallery-d886569df1dc6d05acc2df4f5e219818cbbea1e174768e28f2fc9492031a824b/model.zip"
+    },
+    {
+      "kind": "controls",
+      "label": "Download Controls",
+      "url": "https://github.com/zhxx1987/atlantis-snap-cap-fountain-pen/releases/download/gallery-d886569df1dc6d05acc2df4f5e219818cbbea1e174768e28f2fc9492031a824b/controls.zip"
+    },
+    {
+      "kind": "modeling-source",
+      "label": "Download Modeling Source",
+      "url": "https://github.com/zhxx1987/atlantis-snap-cap-fountain-pen/releases/download/gallery-d886569df1dc6d05acc2df4f5e219818cbbea1e174768e28f2fc9492031a824b/modeling-code.zip"
+    }
+  ],
+  "packageLayout": "model-controls-source/1",
+  "operableVehicle": false,
+  "interaction": "https://zhxx1987.github.io/atlantis-snap-cap-fountain-pen/gallery-d886569df1dc6d05acc2df4f5e219818cbbea1e174768e28f2fc9492031a824b/interaction.json",
+  "assetRepository": "https://github.com/zhxx1987/atlantis-snap-cap-fountain-pen",
+  "publishedAt": "2026-12-02T18:43:53.221766+00:00"
+}
