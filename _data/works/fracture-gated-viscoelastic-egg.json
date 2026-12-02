@@ -1,0 +1,29 @@
+{
+  "id": "fracture-gated-viscoelastic-egg",
+  "title": "Fracture-Gated Viscoelastic Egg",
+  "creator": "atlantisone",
+  "description": "Breakable eggshell and fracture-activated viscoelastic contents for Isaac Sim 5.1. The albumen uses alpha transparency without refraction. The Gallery model is a static preview; use the supplied Isaac Sim launcher for the native engineering prototype. Locally validated in bounded short tests; independent server acceptance is pending.",
+  "model": "https://zhxx1987.github.io/atlantis-fracture-gated-viscoelastic-egg/gallery-2996b102b0e3b5d037734c8d9fac0f69ba24941f44f2cedb5da33b92b6aba360/preview/egg.glb",
+  "thumbnail": "./models/fracture-gated-viscoelastic-egg/preview.png",
+  "downloads": [
+    {
+      "kind": "model",
+      "label": "Download Model",
+      "url": "https://github.com/zhxx1987/atlantis-fracture-gated-viscoelastic-egg/releases/download/gallery-2996b102b0e3b5d037734c8d9fac0f69ba24941f44f2cedb5da33b92b6aba360/model.zip"
+    },
+    {
+      "kind": "controls",
+      "label": "Download Controls",
+      "url": "https://github.com/zhxx1987/atlantis-fracture-gated-viscoelastic-egg/releases/download/gallery-2996b102b0e3b5d037734c8d9fac0f69ba24941f44f2cedb5da33b92b6aba360/controls.zip"
+    },
+    {
+      "kind": "modeling-source",
+      "label": "Download Modeling Source",
+      "url": "https://github.com/zhxx1987/atlantis-fracture-gated-viscoelastic-egg/releases/download/gallery-2996b102b0e3b5d037734c8d9fac0f69ba24941f44f2cedb5da33b92b6aba360/modeling-code.zip"
+    }
+  ],
+  "packageLayout": "model-controls-source/1",
+  "operableVehicle": false,
+  "assetRepository": "https://github.com/zhxx1987/atlantis-fracture-gated-viscoelastic-egg",
+  "publishedAt": "2026-12-02T23:11:08.295620+00:00"
+}
