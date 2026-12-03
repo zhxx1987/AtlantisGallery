@@ -9,6 +9,7 @@ import { prepareModelNormals } from './split-normals.js';
 import { prepareNativeGalleryNormals } from './native-normals.js';
 import { installPythonVehicle } from './vehicle.js';
 import { installVehicle } from './vehicle-host.js';
+import { installPythonAsset } from './python-asset.js';
 import { instanceAwareBounds } from '../atlantis-renderer/frontend/webgpu/scene_bounds.js';
 
 export class GalleryViewer {
@@ -40,6 +41,7 @@ export class GalleryViewer {
     await this.native.ready;
     this.effects = await installGalleryEffects(this.native);
     this.native.beforeRender = dt => {
+      this.assetRuntime?.update?.(dt);
       this.vehicle?.update?.(dt);
       this.mixer?.update(dt);
       if (!this.vehicle?.enabled) this.motion?.update(dt);
@@ -61,6 +63,8 @@ export class GalleryViewer {
   }
 
   async load(url, spec = {}, name = url) {
+    this.assetRuntime?.dispose(); this.assetRuntime = null;
+    if (spec.runtime) return this.loadPythonAsset(url, spec.runtime);
     if (spec.logic?.schema === 'atlantis-native-oven/1') return this.loadOven(url, spec.logic);
     if (spec.logic?.profile === 'tiger-ii') return this.loadVehicle(url, spec);
     this.vehicleScale = null;
@@ -177,6 +181,26 @@ export class GalleryViewer {
     this.oven = null;
     this.ovenView = null;
     this.native.clearSceneAssets();
+  }
+
+  async loadPythonAsset(url, descriptor) {
+    this.releaseOven();
+    const response = await fetch(url);
+    if (!response.ok) throw Error('Asset model HTTP ' + response.status);
+    this.importUrl = new URL(url, location.href).href;
+    this.importBuffer = await response.arrayBuffer();
+    try {
+      if (!await this.native.loadMeshCandidate(this.importUrl, undefined, {preservePose:true})) throw Error('Asset import was canceled');
+      this.vehicle?.dispose(); this.motion?.dispose();
+      if (this.root) this.disposeModel(this.root);
+      this.root = this.vehicle = this.motion = this.mixer = null; this.pairs = []; this.originals = [];
+      const box = instanceAwareBounds(this.native.meshAsset.root);
+      this.bounds = new THREE.Box3(new THREE.Vector3(...box.min.toArray()),new THREE.Vector3(...box.max.toArray()));
+      this.span = Math.max(...this.bounds.getSize(new THREE.Vector3()).toArray());
+      this.effects.setScale(this.span); this.frame();
+      this.assetRuntime = installPythonAsset(this.native, descriptor, this.importUrl, this.panel);
+      return {meshes:this.native.meshAsset.native.readback.length, errors:[]};
+    } finally { this.importBuffer = this.importUrl = null; }
   }
 
   async loadOven(url, logic) {
