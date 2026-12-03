@@ -1,0 +1,30 @@
+{
+  "id": "index-retractable-ballpoint",
+  "title": "Index — Functional Retractable Ballpoint",
+  "creator": "zhxx1987",
+  "description": "136 mm editable pen with a force-driven logical click linkage, designed haptic force curve and tested native MuJoCo controls. Browser Python/WASM preview. Internal microcontacts replaced due to demonstrated solver robustness limits. No Isaac adapter supplied. Independent actual-file acceptance unavailable.",
+  "model": "https://zhxx1987.github.io/atlantis-index-retractable-ballpoint/gallery-0dc92f04f0078cdb8e19a9a628ceb5ca850e4156ec2f68cbff0c0aa2d0f60634/preview/pen.glb",
+  "thumbnail": "./models/index-retractable-ballpoint/preview.png",
+  "downloads": [
+    {
+      "kind": "model",
+      "label": "Download Model",
+      "url": "https://github.com/zhxx1987/atlantis-index-retractable-ballpoint/releases/download/gallery-0dc92f04f0078cdb8e19a9a628ceb5ca850e4156ec2f68cbff0c0aa2d0f60634/model.zip"
+    },
+    {
+      "kind": "controls",
+      "label": "Download Controls",
+      "url": "https://github.com/zhxx1987/atlantis-index-retractable-ballpoint/releases/download/gallery-0dc92f04f0078cdb8e19a9a628ceb5ca850e4156ec2f68cbff0c0aa2d0f60634/controls.zip"
+    },
+    {
+      "kind": "modeling-source",
+      "label": "Download Modeling Source",
+      "url": "https://github.com/zhxx1987/atlantis-index-retractable-ballpoint/releases/download/gallery-0dc92f04f0078cdb8e19a9a628ceb5ca850e4156ec2f68cbff0c0aa2d0f60634/modeling-code.zip"
+    }
+  ],
+  "packageLayout": "model-controls-source/1",
+  "operableVehicle": false,
+  "interaction": "https://zhxx1987.github.io/atlantis-index-retractable-ballpoint/gallery-0dc92f04f0078cdb8e19a9a628ceb5ca850e4156ec2f68cbff0c0aa2d0f60634/interaction.json",
+  "assetRepository": "https://github.com/zhxx1987/atlantis-index-retractable-ballpoint",
+  "publishedAt": "2026-12-03T01:08:13.778075+00:00"
+}
