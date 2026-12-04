@@ -1,0 +1,28 @@
+{
+  "id": "slender-table-sim-ready-cutlery",
+  "title": "Slender Table - Sim-Ready Cutlery",
+  "creator": "atlantisone",
+  "model": "https://zhxx1987.github.io/atlantis-slender-table-sim-ready-cutlery/gallery-972f0772374aac74dfead00a57ce57c8f66462379f69e32bc842d78664765d7b/preview/cutlery.glb",
+  "thumbnail": "./models/slender-table-sim-ready-cutlery/preview.webp",
+  "downloads": [
+    {
+      "kind": "model",
+      "label": "Download Model",
+      "url": "https://github.com/zhxx1987/atlantis-slender-table-sim-ready-cutlery/releases/download/gallery-972f0772374aac74dfead00a57ce57c8f66462379f69e32bc842d78664765d7b/model.zip"
+    },
+    {
+      "kind": "controls",
+      "label": "Download Controls",
+      "url": "https://github.com/zhxx1987/atlantis-slender-table-sim-ready-cutlery/releases/download/gallery-972f0772374aac74dfead00a57ce57c8f66462379f69e32bc842d78664765d7b/controls.zip"
+    },
+    {
+      "kind": "modeling-source",
+      "label": "Download Modeling Source",
+      "url": "https://github.com/zhxx1987/atlantis-slender-table-sim-ready-cutlery/releases/download/gallery-972f0772374aac74dfead00a57ce57c8f66462379f69e32bc842d78664765d7b/modeling-code.zip"
+    }
+  ],
+  "packageLayout": "model-controls-source/1",
+  "operableVehicle": false,
+  "assetRepository": "https://github.com/zhxx1987/atlantis-slender-table-sim-ready-cutlery",
+  "publishedAt": "2026-12-04T11:16:45.286546+00:00"
+}
