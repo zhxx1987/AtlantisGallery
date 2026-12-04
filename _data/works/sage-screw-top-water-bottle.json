@@ -1,0 +1,32 @@
+{
+  "id": "sage-screw-top-water-bottle",
+  "title": "Sage Screw-Top Water Bottle",
+  "creator": "zhxx1987",
+  "isaacRuntimes": [
+    "real-physics"
+  ],
+  "model": "https://zhxx1987.github.io/atlantis-sage-screw-top-water-bottle/gallery-e45e44dc5df9924c14261b2960cb2b529812b36c455ecf97d18c4bb7d50c609a/preview/bottle.glb",
+  "thumbnail": "./models/sage-screw-top-water-bottle/preview.webp",
+  "downloads": [
+    {
+      "kind": "model",
+      "label": "Download Model",
+      "url": "https://github.com/zhxx1987/atlantis-sage-screw-top-water-bottle/releases/download/gallery-e45e44dc5df9924c14261b2960cb2b529812b36c455ecf97d18c4bb7d50c609a/model.zip"
+    },
+    {
+      "kind": "controls",
+      "label": "Download Controls",
+      "url": "https://github.com/zhxx1987/atlantis-sage-screw-top-water-bottle/releases/download/gallery-e45e44dc5df9924c14261b2960cb2b529812b36c455ecf97d18c4bb7d50c609a/controls.zip"
+    },
+    {
+      "kind": "modeling-source",
+      "label": "Download Modeling Source",
+      "url": "https://github.com/zhxx1987/atlantis-sage-screw-top-water-bottle/releases/download/gallery-e45e44dc5df9924c14261b2960cb2b529812b36c455ecf97d18c4bb7d50c609a/modeling-code.zip"
+    }
+  ],
+  "packageLayout": "model-controls-source/1",
+  "operableVehicle": false,
+  "interaction": "https://zhxx1987.github.io/atlantis-sage-screw-top-water-bottle/gallery-e45e44dc5df9924c14261b2960cb2b529812b36c455ecf97d18c4bb7d50c609a/interaction.json",
+  "assetRepository": "https://github.com/zhxx1987/atlantis-sage-screw-top-water-bottle",
+  "publishedAt": "2026-12-04T16:15:26.417240+00:00"
+}
