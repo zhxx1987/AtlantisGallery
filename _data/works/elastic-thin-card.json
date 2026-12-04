@@ -1,0 +1,32 @@
+{
+  "id": "elastic-thin-card",
+  "title": "Elastic Thin Card",
+  "creator": "atlantisone",
+  "description": "Editable 85.6 x54 x0.50mm rounded card. Static Gallery inspection; optional elastic bending runs headless in Isaac Sim5.1 native PhysX. Two-load bend/release and numeric readback verified; raw absolute shell reaction remains unverified. No browser elastic solver.",
+  "isaacRuntimes": [
+    "real-physics"
+  ],
+  "model": "https://zhxx1987.github.io/atlantis-elastic-thin-card/gallery-cc15c35cdaf464912350dccb13357703984262bc34149349b54b3b5b0ba73144/preview/card.glb",
+  "thumbnail": "./models/elastic-thin-card/preview.png",
+  "downloads": [
+    {
+      "kind": "model",
+      "label": "Download Model",
+      "url": "https://github.com/zhxx1987/atlantis-elastic-thin-card/releases/download/gallery-cc15c35cdaf464912350dccb13357703984262bc34149349b54b3b5b0ba73144/model.zip"
+    },
+    {
+      "kind": "controls",
+      "label": "Download Controls",
+      "url": "https://github.com/zhxx1987/atlantis-elastic-thin-card/releases/download/gallery-cc15c35cdaf464912350dccb13357703984262bc34149349b54b3b5b0ba73144/controls.zip"
+    },
+    {
+      "kind": "modeling-source",
+      "label": "Download Modeling Source",
+      "url": "https://github.com/zhxx1987/atlantis-elastic-thin-card/releases/download/gallery-cc15c35cdaf464912350dccb13357703984262bc34149349b54b3b5b0ba73144/modeling-code.zip"
+    }
+  ],
+  "packageLayout": "model-controls-source/1",
+  "operableVehicle": false,
+  "assetRepository": "https://github.com/zhxx1987/atlantis-elastic-thin-card",
+  "publishedAt": "2026-12-04T13:52:42.184184+00:00"
+}
