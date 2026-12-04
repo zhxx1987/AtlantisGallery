@@ -1,0 +1,29 @@
+{
+  "id": "tidal-key",
+  "title": "Tidal Key",
+  "creator": "zhxx1987",
+  "description": "Original irregular four-material rigid key. Real geometric longitudinal milling, tooth-side grinding and a tapered tip create variable blade thickness. Includes editable component source, a mass/inertia-authored USD and 271 convex colliders. Three MuJoCo drop tests passed; native PhysX and functional lock insertion are untested. Collision approximation limits are documented.",
+  "model": "https://zhxx1987.github.io/atlantis-tidal-key/gallery-7182a00b9b0925342b7ba8e3466e2c44a6418671fc8bde8237bf73a462bdde36/preview/tidal-key.glb",
+  "thumbnail": "./models/tidal-key/preview.webp",
+  "downloads": [
+    {
+      "kind": "model",
+      "label": "Download Model",
+      "url": "https://github.com/zhxx1987/atlantis-tidal-key/releases/download/gallery-7182a00b9b0925342b7ba8e3466e2c44a6418671fc8bde8237bf73a462bdde36/model.zip"
+    },
+    {
+      "kind": "controls",
+      "label": "Download Controls",
+      "url": "https://github.com/zhxx1987/atlantis-tidal-key/releases/download/gallery-7182a00b9b0925342b7ba8e3466e2c44a6418671fc8bde8237bf73a462bdde36/controls.zip"
+    },
+    {
+      "kind": "modeling-source",
+      "label": "Download Modeling Source",
+      "url": "https://github.com/zhxx1987/atlantis-tidal-key/releases/download/gallery-7182a00b9b0925342b7ba8e3466e2c44a6418671fc8bde8237bf73a462bdde36/modeling-code.zip"
+    }
+  ],
+  "packageLayout": "model-controls-source/1",
+  "operableVehicle": false,
+  "assetRepository": "https://github.com/zhxx1987/atlantis-tidal-key",
+  "publishedAt": "2026-12-04T10:23:49.824957+00:00"
+}
