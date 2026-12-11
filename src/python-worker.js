@@ -1,4 +1,5 @@
-const PYODIDE_URL = 'https://cdn.jsdelivr.net/pyodide/v0.27.7/full/';
+// Use the pinned runtime shipped with Gallery so driving can start without a third-party CDN.
+const PYODIDE_URL = new URL('../atlantis-renderer/frontend/oven_runtime/vendor/', self.location.href).href;
 let python;
 let step;
 
