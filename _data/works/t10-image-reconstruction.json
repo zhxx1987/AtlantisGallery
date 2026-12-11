@@ -1,0 +1,41 @@
+{
+  "id": "t10-image-reconstruction",
+  "title": "T-10 Image Reconstruction",
+  "creator": "zhxx1987",
+  "description": "Image-based T-10 reconstruction with editable quad topology, PBR atlas, instanced components and game-ready vehicle controls. Inspect the authoring quad edges with Inspect Wireframe. WASD drive, Space brake, mouse aim, wheel zoom, click fire, H hatches, V views, R reset, Esc inspect. Game-ready; not a validated physics simulation.",
+  "vehicleController": {
+    "schema": "atlantis-gallery-vehicle/1",
+    "renderer": "gallery-shared",
+    "thirdPersonCursor": "hidden",
+    "base": "https://zhxx1987.github.io/atlantis-t10-image-reconstruction/gallery-b44526181a4c357bfb2c1e7a6fe1f7be7f5ad6928353643cc9ca261a7af1cb5e/preview/drive/",
+    "module": "controller.js",
+    "assets": {
+      "course": "course.glb",
+      "flash": "flash.glb"
+    },
+    "localVehicleShadow": true
+  },
+  "model": "https://zhxx1987.github.io/atlantis-t10-image-reconstruction/gallery-b44526181a4c357bfb2c1e7a6fe1f7be7f5ad6928353643cc9ca261a7af1cb5e/preview/asset/t10.gltf",
+  "thumbnail": "./models/t10-image-reconstruction/preview.webp",
+  "downloads": [
+    {
+      "kind": "model",
+      "label": "Download Model",
+      "url": "https://github.com/zhxx1987/atlantis-t10-image-reconstruction/releases/download/gallery-b44526181a4c357bfb2c1e7a6fe1f7be7f5ad6928353643cc9ca261a7af1cb5e/model.zip"
+    },
+    {
+      "kind": "controls",
+      "label": "Download Controls",
+      "url": "https://github.com/zhxx1987/atlantis-t10-image-reconstruction/releases/download/gallery-b44526181a4c357bfb2c1e7a6fe1f7be7f5ad6928353643cc9ca261a7af1cb5e/controls.zip"
+    },
+    {
+      "kind": "modeling-source",
+      "label": "Download Modeling Source",
+      "url": "https://github.com/zhxx1987/atlantis-t10-image-reconstruction/releases/download/gallery-b44526181a4c357bfb2c1e7a6fe1f7be7f5ad6928353643cc9ca261a7af1cb5e/modeling-code.zip"
+    }
+  ],
+  "packageLayout": "model-controls-source/1",
+  "operableVehicle": true,
+  "assetRepository": "https://github.com/zhxx1987/atlantis-t10-image-reconstruction",
+  "publishedAt": "2026-12-11T07:44:18.352395+00:00"
+}
