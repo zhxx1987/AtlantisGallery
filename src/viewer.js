@@ -294,19 +294,24 @@ export class GalleryViewer {
   }
 
   syncPose() {
-    let changed = false;
+    const changed = [];
+    let visibilityChanged = false;
     for (const { source, target } of this.pairs) {
       if (source.matrixAutoUpdate) source.updateMatrix();
       const matrix = source.matrix.elements;
       if (target.visible !== source.visible || target.matrix.elements.some((v, i) => Math.abs(v - matrix[i]) > 1e-9)) {
+        visibilityChanged ||= target.visible !== source.visible;
         target.matrix.fromArray(matrix);
         target.matrixWorldNeedsUpdate = true;
         target.visible = source.visible;
-        changed = true;
+        changed.push(target);
       }
     }
-    if (changed) {
-      this.native.invalidateObjectTransforms([this.native.meshAsset.root]);
+    if (changed.length) {
+      const nodes = new Set(changed);
+      const roots = changed.filter(node => { for(let p=node.parent;p;p=p.parent)if(nodes.has(p))return false;return true; });
+      this.native.invalidateObjectTransforms(roots);
+      if (visibilityChanged) this.native.invalidateVisibility();
       for (const cascade of this.native.shadows.cascades) cascade.dirty = true;
       this.native.depthSnapshot = null;
     }

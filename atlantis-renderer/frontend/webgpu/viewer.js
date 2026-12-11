@@ -186,16 +186,26 @@ export class Viewer {
   }
   invalidateScene(){this.depthSnapshot=null;this.opaqueSnapshot=null;this.selection=null;this.cameraRevision++;this.shadowRevision=(this.shadowRevision??0)+1;if(!this.shadowCacheHold)this.shadowCacheRevision=(this.shadowCacheRevision??0)+1;this.compiled=false;this.receiverShadows?.invalidate?.('scene');this.shadowGlobalHiZ?.invalidate?.('scene');}
   invalidateObjectTransforms(roots){
-    for(const root of roots??[]){
-      if(!this.meshRenderer?.nativeCasterBounds?.has(root))continue;
+    roots=[...new Set(roots??[])];if(!roots.length)return;
+    this.shadowUnified?.markMovingRoots(roots);
+    // A changed node may be below a registered asset root. Refresh that root's
+    // bounds without treating a pose change as a structural scene edit.
+    const contains=(ancestor,node)=>{for(let p=node;p;p=p.parent)if(p===ancestor)return true;return false;};
+    for(const root of this.meshRenderer?.nativeCasterBounds?.keys()??[]){
+      if(!roots.some(changed=>contains(root,changed)||contains(changed,root)))continue;
       const box=instanceAwareBounds(root);
       this.meshRenderer.nativeCasterBounds.set(root,{min:box.min.toArray(),max:box.max.toArray()});
     }
-    if(this.receiverShadows?.enabled){this.invalidateScene();return;}
-    const boxes=this.pointShadows?.invalidateObjects(roots);if(boxes==null){this.invalidateScene();return;}
-    if(!boxes.length)return;
+    const boxes=this.pointShadows?.invalidateObjects(roots);
+    if(boxes==null)this.pointShadows?.invalidate();
     this.depthSnapshot=null;this.opaqueSnapshot=null;this.selection=null;this.cameraRevision++;
-    this.shadows?.invalidateObjects(boxes);this.shadowGlobalHiZ?.invalidate?.('object-motion');
+    if(!this.shadowCacheHold)this.shadowCacheRevision=(this.shadowCacheRevision??0)+1;
+    // A missing point-light source cache is normal when there are no point
+    // lights. It must not increment shadowRevision and rebuild solar geometry.
+    if(boxes?.length)this.shadows?.invalidateObjects(boxes);
+    else for(const cascade of this.shadows?.cascades??[])cascade.dirty=true;
+    this.receiverShadows?.invalidate?.('scene');
+    this.shadowGlobalHiZ?.invalidate?.('object-motion');
     this.objectMotionUpdates=(this.objectMotionUpdates??0)+1;
   }
   invalidateVisibility(){const compiled=this.compiled;this.invalidateScene();this.compiled=compiled;}

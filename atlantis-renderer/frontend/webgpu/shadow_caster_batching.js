@@ -10,7 +10,7 @@
                                                         
 
 export const SHADOW_UNIFIED_SCHEMA = 'aps-shadow-unified-depth/1';
-export const SHADOW_UNIFIED_VERSION = 'shadow-unified-depth-r1.4-shared-cascade-sources';
+export const SHADOW_UNIFIED_VERSION = 'shadow-unified-depth-r1.5-moving-casters';
 export const SHADOW_BATCH_LIMITS = Object.freeze({
   tileSize: 128,
   maxBatchInstances: 65536,
@@ -113,6 +113,7 @@ class ShadowUnifiedDepth {
     this.consumed = new WeakSet();
     this.batchesByObject = new WeakMap();
     this.dynamic = new WeakSet();
+    this.moving = new WeakSet();
     this.maskMaterials = new WeakMap();
     this.maskMaterialList = [];
     this.maskRejections = new WeakMap();
@@ -275,6 +276,19 @@ class ShadowUnifiedDepth {
     this.revision = null;
     this.rebuildReason = reason;
     return true;
+  }
+
+  // Moving casters keep source geometry and update instance matrices. Never
+  // bake them into a world-space atlas that would need repacking every frame.
+  markMovingRoots(roots = []) {
+    let changed = false;
+    for (const root of roots) root?.traverse?.((object) => {
+      if (!object.isMesh || this.moving.has(object)) return;
+      this.moving.add(object);
+      changed = true;
+    });
+    if (changed && this.built) this.invalidate('moving-caster-layout');
+    return changed;
   }
 
                                                                              
@@ -551,7 +565,7 @@ class ShadowUnifiedDepth {
       if (needsRebuild) break;
       if (touched) {
         batch.mesh.instanceMatrix.needsUpdate = true;
-        batch.worldBox = instancedWorldBox(batch.geometry, batch.entries, batch.pivot);
+        batch.worldBox = instancedWorldBox(batch.localBox, batch.entries, batch.pivot);
       }
     }
     if (!needsRebuild && localChanged) {
@@ -599,6 +613,7 @@ class ShadowUnifiedDepth {
           side: object.material?.side ?? 'front',
           positionVersion: object.geometry.attributes?.position?.version ?? 0,
           materialVersion: object.material?.version ?? 0,
+          moving: this.moving.has(object),
         };
         this.tracked.push(record);
         if (!visible) {
@@ -659,8 +674,8 @@ class ShadowUnifiedDepth {
         const world = object.matrixWorld?.elements;
         if (!world || !finiteMatrix(world)) { this.markUnassigned(object, 'nonfinite_matrix'); continue; }
         const tile = tileKey(world, this.config.tileSize);
-        const key = `${object.geometry.uuid}|${record.side}|${tile}`;
-        if (!meshGroups.has(key)) meshGroups.set(key, { side: record.side, geometry: object.geometry, tile, entries: [] });
+        const key = `${object.geometry.uuid}|${record.side}|${tile}|${record.moving ? 'moving' : 'static'}`;
+        if (!meshGroups.has(key)) meshGroups.set(key, { side: record.side, geometry: object.geometry, tile, moving: record.moving, entries: [] });
         meshGroups.get(key).entries.push({ object, instanceIndex: null, world: Array.from(world), side: record.side });
         continue;
       }
@@ -668,8 +683,8 @@ class ShadowUnifiedDepth {
       if (object.count > this.config.maxBatchInstances) { this.markUnassigned(object, 'instance_cap'); continue; }
       const matrix = object.instanceMatrix?.array;
       if (!matrix || matrix.length < object.count * 16) { this.markUnassigned(object, 'invalid_instance_matrix'); continue; }
-      const key = `${object.geometry.uuid}|${record.side}|instanced`;
-      if (!instancedGroups.has(key)) instancedGroups.set(key, { side: record.side, geometry: object.geometry, entries: [] });
+      const key = `${object.geometry.uuid}|${record.side}|instanced|${record.moving ? 'moving' : 'static'}`;
+      if (!instancedGroups.has(key)) instancedGroups.set(key, { side: record.side, geometry: object.geometry, moving: record.moving, entries: [] });
       const group = instancedGroups.get(key);
       for (let i = 0; i < object.count; i++) {
         const world = multiplyMatrix(object.matrixWorld.elements, matrix, i * 16);
@@ -679,7 +694,7 @@ class ShadowUnifiedDepth {
     }
     for (const group of meshGroups.values()) {
       const sources = new Set(group.entries.map((entry) => entry.object));
-      if (sources.size < 2) {
+      if (sources.size < 2 && !group.moving) {
         for (const object of sources) this.markUnassigned(object, 'atlas_single');
         continue;
       }
@@ -693,7 +708,7 @@ class ShadowUnifiedDepth {
     for (const group of instancedGroups.values()) {
       const sources = new Set(group.entries.map((entry) => entry.object));
       if (group.bad) { for (const object of sources) this.markUnassigned(object, 'nonfinite_instance_matrix'); continue; }
-      if (sources.size < 2) {
+      if (sources.size < 2 && !group.moving) {
         for (const object of sources) this.markUnassigned(object, 'instanced_single');
         continue;
       }
@@ -706,7 +721,7 @@ class ShadowUnifiedDepth {
     }
     const atlasGroups = new Map();
     for (const group of meshGroups.values()) {
-      if (group.entries.length === 1) {
+      if (group.entries.length === 1 && !group.moving) {
         const key = `${group.side}|${group.tile}`;
         if (!atlasGroups.has(key)) atlasGroups.set(key, { side: group.side, tile: group.tile, entries: [] });
         atlasGroups.get(key).entries.push(group.entries[0]);
@@ -751,7 +766,7 @@ class ShadowUnifiedDepth {
 
   buildInstancedBatch(group, bounds) {
     const sources = new Set(group.entries.map((entry) => entry.object));
-    if (sources.size < 2) return null;
+    if (sources.size < 2 && !group.moving) return null;
     const geometry = group.geometry;
     const box = geometryBounds(geometry, bounds);
     if (!box) return null;
@@ -764,7 +779,7 @@ class ShadowUnifiedDepth {
     const pivot = boxCenter(worldBox);
     const material = this.opaqueMaterial(group.side, 'triangle-list');
     const batch = {
-      kind: 'instanced', geometry, material, pivot, worldBox,
+      kind: 'instanced', geometry, material, pivot, worldBox, localBox: box,
       sourceObjects: sources, entries: [], triangles: 0, vertices: 0,
       positionVersion: geometry.attributes?.position?.version ?? 0,
     };
@@ -796,7 +811,7 @@ class ShadowUnifiedDepth {
     batch.mesh = mesh;
     batch.triangles = triangleCount(geometry) * group.entries.length;
     batch.vertices = (geometry.attributes?.position?.count ?? 0) * group.entries.length;
-    batch.worldBox = instancedWorldBox(geometry, batch.entries, pivot);
+    batch.worldBox = instancedWorldBox(box, batch.entries, pivot);
     this.batches.push(batch);
     return batch;
   }
@@ -1749,9 +1764,9 @@ function boxCenter(box) {
   return [(box.min[0] + box.max[0]) * 0.5, (box.min[1] + box.max[1]) * 0.5, (box.min[2] + box.max[2]) * 0.5];
 }
 
-function instancedWorldBox(geometry, entries, pivot) {
-  const cache = new Map();
-  const box = geometryBounds(geometry, cache);
+function instancedWorldBox(box, entries, pivot) {
+  // The local AABB changes with geometry, not with pose. Its source position
+  // version is checked before this update; never scan vertices on motion.
   if (!box) return { min: pivot.slice(), max: pivot.slice() };
   let world = null;
   for (const entry of entries) {
