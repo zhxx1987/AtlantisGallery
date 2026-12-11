@@ -195,7 +195,7 @@ async function showWork() {
 
   try {
     const { GalleryViewer } = await import('./viewer.js');
-    const viewer = new GalleryViewer($('stage'), controls);
+    const viewer = new GalleryViewer($('stage'), controls, {localVehicleShadow:item.vehicleController?.localVehicleShadow === true});
     await viewer.init();
     const environmentControls = mountGalleryRendererControls(
       viewer.native, $('environment-controls'), $('environment-status'),

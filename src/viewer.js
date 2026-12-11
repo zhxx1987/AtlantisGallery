@@ -13,9 +13,10 @@ import { installPythonAsset } from './python-asset.js';
 import { instanceAwareBounds } from '../atlantis-renderer/frontend/webgpu/scene_bounds.js';
 
 export class GalleryViewer {
-  constructor(stage, panel) {
+  constructor(stage, panel, options = {}) {
     this.stage = stage;
     this.panel = panel;
+    this.options = options;
     this.originals = [];
     this.pairs = [];
     this.pickCamera = new THREE.PerspectiveCamera();
@@ -26,6 +27,7 @@ export class GalleryViewer {
     this.native = new Viewer(this.stage, undefined, {
       presentation: true,
       shadowMapSize: 4096,
+      ...(this.options.localVehicleShadow ? {singleShadow:true, shadowMapSize:2048} : {}),
       readGalleryMesh: async (url, signal) => {
         if (signal?.aborted || (url !== this.importUrl && !this.assetBuffers?.has(url))) throw Error('Model import was canceled');
         const asset = this.assetBuffers?.get(url);
